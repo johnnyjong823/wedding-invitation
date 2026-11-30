@@ -8,7 +8,6 @@
 <meta property="og:title" content="婚禮意願調查表 💌">
 <meta property="og:description" content="只有三題，填完有驚喜！">
 <meta property="og:type" content="website">
-<meta property="og:image" content="photos/02.jpg">
 <meta name="theme-color" content="#ff8fb1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -646,7 +645,7 @@
         </div>
       </div>
 
-      <h2 class="wall-title">📸 偷偷放幾張婚紗照</h2>
+      <h2 class="wall-title" id="wallTitle">📸 偷偷放幾張婚紗照</h2>
       <div class="photo-wall" id="photoWall"></div>
 
       <div class="thanks" id="vThanks"></div>
@@ -760,15 +759,16 @@ const CONFIG = {
   parkNote: "※ 停車費率是網路上查到的資料，可能會調整，請以現場公告為準。要喝酒的話就別開車啦 🍻🚕",
 
   // 婚紗照（photos/ 資料夾），cap 是拍立得下面的字
+  // 2026-11-30 先全部拿掉，等精修版出來再放回（清單留著方便換檔名）；空陣列時開場、兩側、照片牆都不顯示
   photos: [
-    { src: "photos/01.jpg", cap: "乾杯啦！🍻" },
-    { src: "photos/02.jpg", cap: "浪漫屋報到 😎" },
-    { src: "photos/03.jpg", cap: "舞王舞后 💃" },
-    { src: "photos/04.jpg", cap: "認真思考人生中" },
-    { src: "photos/05.jpg", cap: "麥克風給我！🎤" },
-    { src: "photos/06.jpg", cap: "啾 💋" },
-    { src: "photos/07.jpg", cap: "今晚不醉不歸" },
-    { src: "photos/08.jpg", cap: "西裝也很會 📸" },
+    // { src: "photos/01.jpg", cap: "乾杯啦！🍻" },
+    // { src: "photos/02.jpg", cap: "浪漫屋報到 😎" },
+    // { src: "photos/03.jpg", cap: "舞王舞后 💃" },
+    // { src: "photos/04.jpg", cap: "認真思考人生中" },
+    // { src: "photos/05.jpg", cap: "麥克風給我！🎤" },
+    // { src: "photos/06.jpg", cap: "啾 💋" },
+    // { src: "photos/07.jpg", cap: "今晚不醉不歸" },
+    // { src: "photos/08.jpg", cap: "西裝也很會 📸" },
   ],
   // Google Apps Script 部署後的「網頁應用程式」網址（https://script.google.com/macros/s/.../exec）
   event:   "朋友宴",                        // 跟家宴共用同一個 Apps Script，用這個欄位分開統計
@@ -790,7 +790,10 @@ function polaroid(p) {
 }
 (function placePhotos() {
   const P = CONFIG.photos;
-  if (!P.length) { $("#introPics").remove(); return; }
+  if (!P.length) {
+    ["#introPics", "#sideL", "#sideR", "#wallTitle", "#photoWall"].forEach(s => $(s)?.remove());
+    return;
+  }
   [1, 5, 3].forEach(i => P[i] && $("#introPics").appendChild(polaroid(P[i])));
   [0, 2, 4].forEach(i => P[i] && $("#sideL").appendChild(polaroid(P[i])));
   [5, 7, 6].forEach(i => P[i] && $("#sideR").appendChild(polaroid(P[i])));
