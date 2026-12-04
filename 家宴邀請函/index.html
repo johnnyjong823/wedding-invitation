@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>鍾武丞・蔡嘉敏 結婚家宴</title>
-<meta name="description" content="謹詹於三月十四日中午，假新竹煙波大飯店湖濱館滿月樓敬備喜筵，恭請闔第光臨。">
+<meta name="description" content="謹訂於三月十四日中午，為武丞與嘉敏締結良緣，假新竹煙波大飯店湖濱館滿月樓敬備喜筵，恭請闔第光臨。">
 <meta property="og:title" content="鍾武丞・蔡嘉敏 結婚家宴 敬邀">
 <meta property="og:description" content="三月十四日（星期日）中午十二時・新竹煙波大飯店湖濱館滿月樓，敬請回覆是否出席。">
 <meta property="og:type" content="website">
@@ -95,7 +95,10 @@
   .formal { font-size: 19px; line-height: 2.2; letter-spacing: 1px; margin: 0; }
   .formal b { color: var(--red); font-weight: 600; }
   .formal .big { font-size: 26px; font-weight: 800; color: var(--red); letter-spacing: 8px; display: block; margin-top: 4px; padding-left: 8px; }
-  .sign { margin: 20px 0 0; text-align: right; font-size: 18px; letter-spacing: 2px; }
+  .sign { margin: 22px 0 0; display: flex; justify-content: flex-end; align-items: center; gap: 14px; font-size: 18px; letter-spacing: 2px; }
+  .sign .parents { display: flex; flex-direction: column; gap: 4px; text-align: left; }
+  .sign .parents span { white-space: nowrap; }
+  .sign .bow { padding-left: 14px; border-left: 1px solid var(--gold); align-self: stretch; display: flex; align-items: center; }
 
   .btn {
     font: inherit; font-weight: 600; font-size: 19px;
@@ -389,7 +392,12 @@
 const CONFIG = {
   groom:   "鍾武丞",
   bride:   "蔡嘉敏",
-  sign:    "鍾武丞　蔡嘉敏　敬邀",         // 署名，可改成雙方家長，例如「王○○　李○○　鞠躬」
+  // 邀請文裡對新人的稱呼（家長口吻）；若要寫排行可改成「長男　武丞」「長女　嘉敏」
+  groomCall: "小兒　武丞",
+  brideCall: "小女　嘉敏",
+  // 署名：雙方家長，男方在前；最後統一加「鞠躬」
+  parents: ["鍾國生　萬鍾盈", "蔡瑞郎　邱麗娜"],
+  signEnd: "鞠躬",
 
   // 邀請文用的正式日期寫法
   dateFormal:  "民國一一六年三月十四日",
@@ -447,18 +455,21 @@ function mapSearch(q) { return "https://www.google.com/maps/search/?api=1&query=
 /* ---------- 填入文字 ---------- */
 $("#vGroom").textContent = CONFIG.groom;
 $("#vBride").textContent = CONFIG.bride;
-$("#vSign").textContent = CONFIG.sign;
 $("#vFooter").textContent = `${CONFIG.groom} ・ ${CONFIG.bride}　敬邀`;
 {
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   $("#vFormal").innerHTML = [
-    `謹詹於　<b>${esc(CONFIG.dateFormal)}</b>`,
+    `謹訂於　<b>${esc(CONFIG.dateFormal)}</b>`,
     `${esc(CONFIG.weekday)}　${esc(CONFIG.lunar)}　<b>${esc(CONFIG.timeFormal)}</b>`,
-    `為 ${esc(CONFIG.groom)} 與 ${esc(CONFIG.bride)} 舉行結婚家宴`,
+    `為　${esc(CONFIG.groomCall)}　與　${esc(CONFIG.brideCall)}`,
+    `締結良緣`,
     `假座　${esc(CONFIG.venueFormal)}`,
     `敬備喜筵　恭請`,
     `<span class="big">闔第光臨</span>`,
   ].join("<br>");
+  $("#vSign").innerHTML =
+    `<span class="parents">${CONFIG.parents.map((n) => `<span>${esc(n)}</span>`).join("")}</span>` +
+    `<span class="bow">${esc(CONFIG.signEnd)}</span>`;
   const withNote = (main, note) => esc(main) + (note ? `<small>${esc(note)}</small>` : "");
   $("#vDate").innerHTML = withNote(CONFIG.date, CONFIG.dateNote);
   $("#vTime").innerHTML = withNote(CONFIG.time);
