@@ -27,7 +27,7 @@ jobs:
         run: |
           mkdir -p _site/schedule _site/family
           cp "意願調查表 邀請函/index.html" _site/
-          cp -r "意願調查表 邀請函/photos" _site/
+          if [ -d "意願調查表 邀請函/photos" ]; then cp -r "意願調查表 邀請函/photos" _site/; fi
           cp 家宴邀請函/index.html _site/family/
           cp -r 家宴邀請函/photos _site/family/
           cp 規劃表/index.html _site/schedule/
