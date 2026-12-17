@@ -550,7 +550,7 @@
     <section class="screen" id="s-form">
       <span class="tag">最後一步 ✍️</span>
       <h2>留下你的大名吧！</h2>
-      <p class="sub">我們要準備位子跟好吃的給你 🍰<br>（不收紅包、不用穿正式，人來就好！）</p>
+      <p class="sub">我們要準備位子跟好吃的給你 🍰<br>（不收紅包，人來就好！）</p>
       <form id="rsvpForm" class="rsvp" novalidate>
         <label class="field">
           <span class="lab">你的名字 <em>*</em></span>
@@ -740,9 +740,9 @@ const CONFIG = {
   venueNote: "天津大酒店 B1",
   address: "台北市中山區天津街 57 號 B1",   // 留空這一列就不顯示
   mapQuery: "天津大酒店 台北市中山區天津街57號",
-  partyNote: "🥳 先說好：這不是正式的婚宴！<small>沒有冗長致詞、不用穿正式、不收紅包，就是一群朋友一起吃吃喝喝、聊天同樂的聚會～</small>",
+  partyNote: "🥳 先說好：這不是正式的婚宴！<small>沒有冗長致詞、不收紅包，就是一群朋友一起吃吃喝喝、聊天同樂的聚會～</small>",
   gift:    "人來就好，不收禮金 🙅",
-  dress:   "輕鬆休閒，穿得舒服就好 👟",
+  dress:   "輕鬆但不隨便的 Smart Casual ✨ 襯衫、Polo、洋裝都很讚<br>唯一拜託：別穿拖鞋來 🩴🙅",
   mapUrl:  "",                             // Google 地圖連結；留空會自動用場地名稱＋地址搜尋
   thanks:  "謝謝你這麼認真（？）地填完這份問卷！<br>你的每一份祝福，我們都滿滿收到了 🥹<br>期待那天與你相見，一起吃好吃的、一起留下美好回憶！",
   thanksAbsent: "雖然這次不能到場，<br>但謝謝你認真填完問卷、送上滿滿的祝福 🥹<br>之後一定要找時間一起吃飯喔！",
@@ -1122,7 +1122,7 @@ function showInvite(fresh, instant) {
     (p.map ? `<a target="_blank" rel="noopener" href="${mapSearch(p.map)}">Google 地圖 ›</a>` : "") + `</li>`).join("");
   $("#vParkNote").textContent = CONFIG.parkNote;
   $("#vGift").textContent = CONFIG.gift;
-  $("#vDress").textContent = CONFIG.dress;
+  $("#vDress").innerHTML = CONFIG.dress;
   $("#vThanks").innerHTML = !info.attend ? CONFIG.thanksVisit
     : info.attend === "無法出席" ? CONFIG.thanksAbsent : CONFIG.thanks;
   $("#vSign").textContent = CONFIG.sign;
