@@ -264,6 +264,7 @@
   #countFields.hidden { display: none; }
   .stepper { display: flex; align-items: center; gap: 10px; }
   .stepper .btn { width: 40px; height: 40px; padding: 0; font-size: 22px; border-radius: 12px; box-shadow: 0 3px 0 var(--ink); }
+  .cap-hint { display: block; font-size: 12px; font-weight: 700; opacity: .65; }
   .stepper output { min-width: 28px; text-align: center; font-size: 20px; font-weight: 900; }
   .form-err { margin: 0; min-height: 1.2em; color: var(--pink-600); font-size: 14px; font-weight: 700; text-align: center; }
   #btnSubmit { justify-self: center; }
@@ -596,6 +597,14 @@
             <div class="stepper" data-for="kids" data-min="0" data-max="10">
               <button type="button" class="btn" data-d="-1" aria-label="減少">−</button>
               <output id="vkids">0</output>
+              <button type="button" class="btn" data-d="1" aria-label="增加">＋</button>
+            </div>
+          </div>
+          <div class="field row2">
+            <span class="lab">需要幾份喜餅 🎁<small class="cap-hint">最多 <b id="cakesMax">1</b> 份（依出席人數）</small></span>
+            <div class="stepper" data-for="cakes" data-min="0" data-max="10">
+              <button type="button" class="btn" data-d="-1" aria-label="減少">−</button>
+              <output id="vcakes">0</output>
               <button type="button" class="btn" data-d="1" aria-label="增加">＋</button>
             </div>
           </div>
@@ -1147,7 +1156,7 @@ if (location.hash === "#info") showInvite(false, true);
  * 報名表 → Google Sheet
  * ========================================================= */
 const form = $("#rsvpForm");
-const nums = { count: 1, veg: 0, kids: 0 };
+const nums = { count: 1, veg: 0, kids: 0, cakes: 0 };
 
 document.querySelectorAll(".stepper").forEach(st => {
   const key = st.dataset.for, min = +st.dataset.min, max = +st.dataset.max;
@@ -1155,10 +1164,12 @@ document.querySelectorAll(".stepper").forEach(st => {
     const b = e.target.closest("button[data-d]");
     if (!b) return;
     nums[key] = Math.min(max, Math.max(min, nums[key] + +b.dataset.d));
-    // 素食、兒童椅不超過出席人數
+    // 素食、兒童椅、喜餅都不超過出席人數
     nums.veg = Math.min(nums.veg, nums.count);
     nums.kids = Math.min(nums.kids, nums.count);
+    nums.cakes = Math.min(nums.cakes, nums.count);
     for (const k in nums) $("#v" + k).textContent = nums[k];
+    $("#cakesMax").textContent = nums.count;
   });
 });
 
@@ -1187,6 +1198,7 @@ form.addEventListener("submit", async e => {
     count: attending ? nums.count : 0,
     veg: attending ? nums.veg : 0,
     kids: attending ? nums.kids : 0,
+    cakes: attending ? nums.cakes : 0,
     message: (fd.get("message") || "").trim(),
     q1: answers.q1, q2: answers.q2, q3: answers.q3,
   };

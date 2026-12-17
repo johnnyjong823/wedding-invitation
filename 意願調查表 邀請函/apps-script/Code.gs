@@ -20,8 +20,10 @@ const EVENTS = {
     sheet: '朋友宴回覆',
     sides: ['男方', '女方', '兩邊都熟'],
     headers: ['時間', '姓名', '親友', '出席', '人數', '素食', '兒童椅', '想說的話',
-      'Q1 願意來嗎', 'Q2 新郎配得上嗎', 'Q3 當天計畫'],
-    extra: (d) => [clean(d.q1, 60), clean(d.q2, 60), clean(d.q3, 60)],
+      'Q1 願意來嗎', 'Q2 新郎配得上嗎', 'Q3 當天計畫', '喜餅'],
+    // 喜餅加在最後一欄，舊回覆的欄位不會位移；份數不超過出席人數
+    extra: (d, count) => [clean(d.q1, 60), clean(d.q2, 60), clean(d.q3, 60),
+      Math.min(count, Math.max(0, parseInt(d.cakes, 10) || 0))],
   },
 };
 const OLD_FRIEND_SHEET = '回覆';   // 只有朋友宴時的舊工作表名稱，setup() 會自動改名
@@ -57,6 +59,7 @@ function setup() {
     ['　兩邊都熟人數', ...col((r) => `=SUMIF(${r}C2:C,"兩邊都熟",${r}E2:E)`)],
     ['素食人數', ...col((r) => `=SUM(${r}F2:F)`)],
     ['兒童椅', ...col((r) => `=SUM(${r}G2:G)`)],
+    ['喜餅份數', '—', `=SUM(${f('朋友宴')}L2:L)`],
     ['預估桌數（10 人一桌）', ...col((r) => `=ROUNDUP(SUM(${r}E2:E)/10)`)],
   ];
   st.getRange(1, 1, rows.length, 3).setValues(rows);
@@ -86,13 +89,14 @@ function doPost(e) {
     const side = cfg.sides.indexOf(d.side) >= 0 ? d.side : '';
     const n = (v) => Math.max(0, Math.min(10, parseInt(v, 10) || 0));
 
+    const count = attend === '出席' ? Math.max(1, n(d.count)) : 0;
     const row = [
       new Date(), name, side, attend,
-      attend === '出席' ? Math.max(1, n(d.count)) : 0,
-      attend === '出席' ? n(d.veg) : 0,
-      attend === '出席' ? n(d.kids) : 0,
+      count,
+      attend === '出席' ? Math.min(count, n(d.veg)) : 0,
+      attend === '出席' ? Math.min(count, n(d.kids)) : 0,
       clean(d.message, 500),
-    ].concat(cfg.extra(d));
+    ].concat(cfg.extra(d, count));
 
     const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(cfg.sheet);
     if (!sh) return json({ ok: false, error: 'run setup() first' });
